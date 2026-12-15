@@ -17,3 +17,35 @@ def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, va
     arr = np.asarray(matrix, dtype=float).copy()
     arr[row_start:row_stop, column_start:column_stop] = value
     return arr.tolist()
+
+
+def matrix_vector_product(matrix, vector):
+    """Произведение матрицы на вектор через @."""
+    return (np.asarray(matrix) @ np.asarray(vector)).tolist()
+
+
+def matrix_multiply(left, right):
+    """Матричное произведение left @ right."""
+    return (np.asarray(left) @ np.asarray(right)).tolist()
+
+
+def transpose_matrix(matrix):
+    """Транспонированная матрица через .T."""
+    return np.asarray(matrix).T.tolist()
+
+
+def solve_system(matrix, vector):
+    """Решение системы matrix @ x = vector через np.linalg.solve."""
+    x = np.linalg.solve(np.asarray(matrix, dtype=float), np.asarray(vector, dtype=float))
+    return np.round(x, 6).tolist()
+
+
+def tensor_channel_mean(tensor):
+    """Среднее по последней оси тензора."""
+    return np.asarray(tensor, dtype=float).mean(axis=-1).tolist()
+
+
+def point_distance(first, second):
+    """Евклидово расстояние между двумя точками."""
+    diff = np.asarray(first, dtype=float) - np.asarray(second, dtype=float)
+    return round(float(np.linalg.norm(diff)), 6)
