@@ -44,3 +44,47 @@ ax.set_ylim(0, 40)
 fig.savefig(charts / "02_courses.png", dpi=150, bbox_inches="tight")
 plt.close(fig)
 
+
+
+# Задание 3. Время на дорогу
+fig, ax = plt.subplots()
+ax.hist(travel_minutes, bins=6, edgecolor="black")
+ax.set_title("Время на дорогу до университета")
+ax.set_xlabel("Время, мин")
+ax.set_ylabel("Число студентов")
+ax.grid(True, axis="y")
+ax.set_axisbelow(True)
+fig.savefig(charts / "03_travel_time.png", dpi=150, bbox_inches="tight")
+plt.close(fig)
+
+
+# Задание 4. Подготовка и тест
+fig, ax = plt.subplots()
+ax.scatter(study_hours, test_score, s=70, alpha=0.7)
+ax.set_title("Подготовка и результат теста")
+ax.set_xlabel("Подготовка, часы")
+ax.set_ylabel("Баллы")
+fig.savefig(charts / "04_study_score.png", dpi=150, bbox_inches="tight")
+plt.close(fig)
+
+
+# Задание 5. Две панели
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker="o")
+axes[0].set_title("Посещения библиотеки за неделю")
+axes[0].set_xlabel("День недели")
+axes[0].set_ylabel("Посетители, чел.")
+axes[0].grid(True)
+
+bars = axes[1].bar(courses, students)
+axes[1].bar_label(bars)
+axes[1].set_title("Запись на факультативы")
+axes[1].set_xlabel("Факультатив")
+axes[1].set_ylabel("Студенты, чел.")
+axes[1].set_ylim(0, 40)
+
+fig.suptitle("Данные студенческого кампуса")
+fig.tight_layout()
+fig.savefig(charts / "05_two_panels.png", dpi=150, bbox_inches="tight")
+plt.close(fig)
