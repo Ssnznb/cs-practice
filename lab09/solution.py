@@ -16,3 +16,24 @@ def vector_report(values):
         "every_second": arr[::2].tolist(),
         "reversed": arr[::-1].tolist(),
     }
+
+
+def change_vector(values):
+    """Копия вектора: индексы 2-4 -> 99, затем каждый второй -> -1."""
+    arr = np.asarray(values, dtype=float).copy()
+    arr[2:5] = 99
+    arr[::2] = -1
+    return arr.tolist()
+
+
+def cap_above(values, limit):
+    """Заменяет все значения больше limit на limit одной маской."""
+    arr = np.asarray(values, dtype=float).copy()
+    arr[arr > limit] = limit
+    return arr.tolist()
+
+
+def celsius_to_fahrenheit(values):
+    """Перевод всего вектора из Цельсия в Фаренгейт без цикла."""
+    arr = np.asarray(values, dtype=float)
+    return (arr * 9 / 5 + 32).tolist()
